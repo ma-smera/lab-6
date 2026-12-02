@@ -1,0 +1,11 @@
+apiVersion: v2
+name: student-app
+description: A simple Nginx-based student portal deployed with Helm (DevOps Lab 6)
+type: application
+version: 0.1.0        # chart version
+appVersion: "1.27"    # version of the app (nginx) being deployed
+keywords:
+  - nginx
+  - lab6
+  - configmap
+  - secret

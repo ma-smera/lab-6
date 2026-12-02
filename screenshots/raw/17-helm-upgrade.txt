@@ -1,0 +1,52 @@
+PS D:\SEM5\Devops\CIA-3\lab-6> Get-Content helm/values-v2.yaml
+# Overrides used for "helm upgrade" (revision 2)
+replicaCount: 3
+appConfig:
+  environment: "production"
+  message: "Upgraded with Helm - version 2"
+  bgColor: "#065f46"
+
+PS D:\SEM5\Devops\CIA-3\lab-6> helm upgrade student-portal helm/student-app -f helm/values-v2.yaml
+Release "student-portal" has been upgraded. Happy Helming!
+NAME: student-portal
+LAST DEPLOYED: Wed Dec  2 08:08:54 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+NOTES:
+Student Portal has been deployed!
+
+Release:   student-portal (revision 2)
+Namespace: default
+Replicas:  3
+
+Open the app:
+  http://localhost:30080
+
+Check the resources:
+  kubectl get all -l app.kubernetes.io/instance=student-portal
+
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl rollout status deployment/student-portal-student-app --timeout=120s
+Waiting for deployment "student-portal-student-app" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "student-portal-student-app" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "student-portal-student-app" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "student-portal-student-app" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "student-portal-student-app" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "student-portal-student-app" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "student-portal-student-app" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "student-portal-student-app" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "student-portal-student-app" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "student-portal-student-app" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "student-portal-student-app" rollout to finish: 1 old replicas are pending termination...
+deployment "student-portal-student-app" successfully rolled out
+
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl get pods -l app.kubernetes.io/instance=student-portal
+NAME                                          READY   STATUS        RESTARTS   AGE
+student-portal-student-app-687889f597-hsrft   1/1     Terminating   0          40s
+student-portal-student-app-79f78bd4f8-74tpg   1/1     Running       0          6s
+student-portal-student-app-79f78bd4f8-9q4vn   1/1     Running       0          9s
+student-portal-student-app-79f78bd4f8-fx9xv   1/1     Running       0          15s
+
+PS D:\SEM5\Devops\CIA-3\lab-6> 

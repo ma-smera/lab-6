@@ -1,0 +1,37 @@
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl get jobs report-job
+NAME         STATUS     COMPLETIONS   DURATION   AGE
+report-job   Complete   3/3           16s        16s
+
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl get pods -l task=batch -o wide
+NAME               READY   STATUS      RESTARTS   AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+report-job-48w56   0/1     Completed   0          8s    10.244.0.14   lab6-control-plane   <none>           <none>
+report-job-9q2zj   0/1     Completed   0          16s   10.244.0.13   lab6-control-plane   <none>           <none>
+report-job-j5jbn   0/1     Completed   0          16s   10.244.0.12   lab6-control-plane   <none>           <none>
+
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl logs -l task=batch --prefix --tail=20
+[pod/report-job-48w56/report] Job pod report-job-48w56 started at Wed Dec  2 02:38:14 UTC 2026
+[pod/report-job-48w56/report] Generating student report...
+[pod/report-job-48w56/report]   processed record 1
+[pod/report-job-48w56/report]   processed record 2
+[pod/report-job-48w56/report]   processed record 3
+[pod/report-job-48w56/report]   processed record 4
+[pod/report-job-48w56/report]   processed record 5
+[pod/report-job-48w56/report] Report generated successfully by report-job-48w56
+[pod/report-job-9q2zj/report] Job pod report-job-9q2zj started at Wed Dec  2 02:38:06 UTC 2026
+[pod/report-job-9q2zj/report] Generating student report...
+[pod/report-job-9q2zj/report]   processed record 1
+[pod/report-job-9q2zj/report]   processed record 2
+[pod/report-job-9q2zj/report]   processed record 3
+[pod/report-job-9q2zj/report]   processed record 4
+[pod/report-job-9q2zj/report]   processed record 5
+[pod/report-job-9q2zj/report] Report generated successfully by report-job-9q2zj
+[pod/report-job-j5jbn/report] Job pod report-job-j5jbn started at Wed Dec  2 02:38:06 UTC 2026
+[pod/report-job-j5jbn/report] Generating student report...
+[pod/report-job-j5jbn/report]   processed record 1
+[pod/report-job-j5jbn/report]   processed record 2
+[pod/report-job-j5jbn/report]   processed record 3
+[pod/report-job-j5jbn/report]   processed record 4
+[pod/report-job-j5jbn/report]   processed record 5
+[pod/report-job-j5jbn/report] Report generated successfully by report-job-j5jbn
+
+PS D:\SEM5\Devops\CIA-3\lab-6> 

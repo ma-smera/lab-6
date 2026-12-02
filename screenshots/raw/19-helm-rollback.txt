@@ -1,0 +1,31 @@
+PS D:\SEM5\Devops\CIA-3\lab-6> helm history student-portal
+REVISION	UPDATED                 	STATUS    	CHART            	APP VERSION	DESCRIPTION     
+1       	Wed Dec  2 08:08:29 2026	superseded	student-app-0.1.0	1.27       	Install complete
+2       	Wed Dec  2 08:08:54 2026	deployed  	student-app-0.1.0	1.27       	Upgrade complete
+
+PS D:\SEM5\Devops\CIA-3\lab-6> helm rollback student-portal 1
+Rollback was a success! Happy Helming!
+
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl rollout status deployment/student-portal-student-app --timeout=120s
+Waiting for deployment "student-portal-student-app" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "student-portal-student-app" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "student-portal-student-app" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "student-portal-student-app" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "student-portal-student-app" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "student-portal-student-app" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "student-portal-student-app" rollout to finish: 1 old replicas are pending termination...
+deployment "student-portal-student-app" successfully rolled out
+
+PS D:\SEM5\Devops\CIA-3\lab-6> helm history student-portal
+REVISION	UPDATED                 	STATUS    	CHART            	APP VERSION	DESCRIPTION     
+1       	Wed Dec  2 08:08:29 2026	superseded	student-app-0.1.0	1.27       	Install complete
+2       	Wed Dec  2 08:08:54 2026	superseded	student-app-0.1.0	1.27       	Upgrade complete
+3       	Wed Dec  2 08:09:16 2026	deployed  	student-app-0.1.0	1.27       	Rollback to 1
+
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl get pods -l app.kubernetes.io/instance=student-portal
+NAME                                          READY   STATUS        RESTARTS   AGE
+student-portal-student-app-687889f597-pbqcf   1/1     Running       0          12s
+student-portal-student-app-687889f597-s45cj   1/1     Running       0          6s
+student-portal-student-app-79f78bd4f8-9q4vn   1/1     Terminating   0          29s
+
+PS D:\SEM5\Devops\CIA-3\lab-6> 

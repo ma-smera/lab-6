@@ -1,0 +1,33 @@
+# Default values for student-app. Override with --set or -f my-values.yaml
+
+replicaCount: 2
+
+image:
+  repository: nginx
+  tag: "1.27-alpine"
+  pullPolicy: IfNotPresent
+
+service:
+  type: NodePort
+  port: 80
+  nodePort: 30080        # reachable at http://localhost:30080 (mapped in kind-config.yaml)
+
+# Rendered into a ConfigMap (env vars + the web page)
+appConfig:
+  appName: "Student Portal"
+  environment: "development"
+  message: "Deployed with Helm - version 1"
+  bgColor: "#1e3a8a"
+
+# Rendered into a Secret (base64-encoded by the template)
+secret:
+  dbUser: "admin"
+  dbPassword: "Lab6@Pass123"   # demo value only
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 32Mi
+  limits:
+    cpu: 200m
+    memory: 64Mi

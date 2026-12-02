@@ -1,0 +1,6 @@
+# Overrides used for "helm upgrade" (revision 2)
+replicaCount: 3
+appConfig:
+  environment: "production"
+  message: "Upgraded with Helm - version 2"
+  bgColor: "#065f46"

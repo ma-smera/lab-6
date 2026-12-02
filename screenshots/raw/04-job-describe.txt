@@ -1,0 +1,53 @@
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl describe job report-job
+Name:                        report-job
+Namespace:                   default
+Selector:                    batch.kubernetes.io/controller-uid=59d2caa3-eeac-4a0f-8258-8b8e3b445351
+Labels:                      app=lab6
+                             task=batch
+Annotations:                 <none>
+Parallelism:                 2
+Completions:                 3
+Completion Mode:             NonIndexed
+Suspend:                     false
+Backoff Limit:               4
+TTL Seconds After Finished:  600
+Start Time:                  Wed, 02 Dec 2026 08:08:05 +0530
+Completed At:                Wed, 02 Dec 2026 08:08:21 +0530
+Duration:                    16s
+Active Deadline Seconds:     120s
+Pods Statuses:               0 Active (0 Ready) / 3 Succeeded / 0 Failed
+Pod Template:
+  Labels:  app=lab6
+           batch.kubernetes.io/controller-uid=59d2caa3-eeac-4a0f-8258-8b8e3b445351
+           batch.kubernetes.io/job-name=report-job
+           controller-uid=59d2caa3-eeac-4a0f-8258-8b8e3b445351
+           job-name=report-job
+           task=batch
+  Containers:
+   report:
+    Image:      busybox:1.36
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      sh
+      -c
+    Args:
+      echo "Job pod $(hostname) started at $(date)"
+      echo "Generating student report..."
+      for i in 1 2 3 4 5; do echo "  processed record $i"; sleep 1; done
+      echo "Report generated successfully by $(hostname)"
+      
+    Environment:   <none>
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type    Reason            Age   From            Message
+  ----    ------            ----  ----            -------
+  Normal  SuccessfulCreate  17s   job-controller  Created pod: report-job-j5jbn
+  Normal  SuccessfulCreate  17s   job-controller  Created pod: report-job-9q2zj
+  Normal  SuccessfulCreate  9s    job-controller  Created pod: report-job-48w56
+  Normal  Completed         1s    job-controller  Job completed
+
+PS D:\SEM5\Devops\CIA-3\lab-6> 

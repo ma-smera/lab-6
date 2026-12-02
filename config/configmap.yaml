@@ -1,0 +1,18 @@
+# ConfigMap: non-sensitive configuration stored as key/value pairs.
+# Simple keys become environment variables; the app.properties key becomes a file.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  labels:
+    app: lab6
+data:
+  APP_NAME: "Student Portal"
+  APP_ENV: "development"
+  LOG_LEVEL: "debug"
+  MAX_USERS: "100"
+  app.properties: |
+    server.port=8080
+    feature.reports=true
+    feature.notifications=false
+    theme=dark

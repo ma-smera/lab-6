@@ -1,0 +1,11 @@
+{{ .Values.appConfig.appName }} has been deployed!
+
+Release:   {{ .Release.Name }} (revision {{ .Release.Revision }})
+Namespace: {{ .Release.Namespace }}
+Replicas:  {{ .Values.replicaCount }}
+
+Open the app:
+  http://localhost:{{ .Values.service.nodePort }}
+
+Check the resources:
+  kubectl get all -l app.kubernetes.io/instance={{ .Release.Name }}

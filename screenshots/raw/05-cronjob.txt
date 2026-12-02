@@ -1,0 +1,21 @@
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl apply -f jobs/cronjob.yaml
+cronjob.batch/backup-cronjob unchanged
+
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl get cronjob backup-cronjob -o wide
+NAME             SCHEDULE      TIMEZONE       SUSPEND   ACTIVE   LAST SCHEDULE   AGE   CONTAINERS   IMAGES         SELECTOR
+backup-cronjob   */1 * * * *   Asia/Kolkata   False     0        22s             3m    backup       busybox:1.36   <none>
+
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl get jobs --sort-by=.metadata.creationTimestamp
+NAME                      STATUS     COMPLETIONS   DURATION   AGE
+backup-cronjob-29936316   Complete   1/1           3s         2m22s
+backup-cronjob-29936317   Complete   1/1           3s         82s
+backup-cronjob-29936318   Complete   1/1           3s         22s
+report-job                Complete   3/3           16s        17s
+
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl get pods -l task=scheduled
+NAME                            READY   STATUS      RESTARTS   AGE
+backup-cronjob-29936316-nkxn6   0/1     Completed   0          2m22s
+backup-cronjob-29936317-67vms   0/1     Completed   0          82s
+backup-cronjob-29936318-j6ph4   0/1     Completed   0          22s
+
+PS D:\SEM5\Devops\CIA-3\lab-6> 

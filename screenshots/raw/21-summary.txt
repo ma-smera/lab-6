@@ -1,0 +1,32 @@
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl get cronjobs,jobs,configmaps,secrets,deployments,services
+NAME                           SCHEDULE      TIMEZONE       SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+cronjob.batch/backup-cronjob   */1 * * * *   Asia/Kolkata   False     0        36s             4m14s
+
+NAME                                STATUS     COMPLETIONS   DURATION   AGE
+job.batch/backup-cronjob-29936318   Complete   1/1           3s         96s
+job.batch/backup-cronjob-29936319   Complete   1/1           3s         36s
+job.batch/manual-backup             Complete   1/1           3s         74s
+job.batch/report-job                Complete   3/3           16s        91s
+
+NAME                                          DATA   AGE
+configmap/app-config                          5      70s
+configmap/cli-config                          2      70s
+configmap/kube-root-ca.crt                    1      5m17s
+configmap/student-portal-student-app-config   4      67s
+
+NAME                                          TYPE                 DATA   AGE
+secret/api-secret                             Opaque               1      70s
+secret/db-secret                              Opaque               2      70s
+secret/sh.helm.release.v1.student-portal.v1   helm.sh/release.v1   1      67s
+secret/sh.helm.release.v1.student-portal.v2   helm.sh/release.v1   1      42s
+secret/sh.helm.release.v1.student-portal.v3   helm.sh/release.v1   1      20s
+secret/student-portal-student-app-secret      Opaque               2      67s
+
+NAME                                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/student-portal-student-app   2/2     2            2           67s
+
+NAME                                 TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+service/kubernetes                   ClusterIP   10.96.0.1      <none>        443/TCP        5m24s
+service/student-portal-student-app   NodePort    10.96.86.143   <none>        80:30080/TCP   67s
+
+PS D:\SEM5\Devops\CIA-3\lab-6> 

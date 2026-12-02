@@ -1,0 +1,28 @@
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl exec config-demo-pod -- sh -c "env | grep -E 'APP_|DB_|MAX_' | sort"
+APP_ENV=development
+APP_NAME=Student Portal
+DB_PASSWORD=Lab6@Pass123
+DB_USER=admin
+MAX_USERS=100
+
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl exec config-demo-pod -- ls -l /etc/config /etc/secret
+/etc/config:
+total 0
+lrwxrwxrwx    1 root     root            14 Dec  2 02:38 APP_ENV -> ..data/APP_ENV
+lrwxrwxrwx    1 root     root            15 Dec  2 02:38 APP_NAME -> ..data/APP_NAME
+lrwxrwxrwx    1 root     root            16 Dec  2 02:38 LOG_LEVEL -> ..data/LOG_LEVEL
+lrwxrwxrwx    1 root     root            16 Dec  2 02:38 MAX_USERS -> ..data/MAX_USERS
+lrwxrwxrwx    1 root     root            21 Dec  2 02:38 app.properties -> ..data/app.properties
+
+/etc/secret:
+total 0
+lrwxrwxrwx    1 root     root            18 Dec  2 02:38 DB_PASSWORD -> ..data/DB_PASSWORD
+lrwxrwxrwx    1 root     root            14 Dec  2 02:38 DB_USER -> ..data/DB_USER
+
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl exec config-demo-pod -- cat /etc/config/app.properties
+server.port=8080
+feature.reports=true
+feature.notifications=false
+theme=dark
+
+PS D:\SEM5\Devops\CIA-3\lab-6> 

@@ -1,0 +1,32 @@
+# A Kubernetes Job runs Pods until a set number of them finish successfully.
+# Here: 3 successful completions are needed, at most 2 Pods run at the same time.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: report-job
+  labels:
+    app: lab6
+    task: batch
+spec:
+  completions: 3            # total successful Pods required
+  parallelism: 2            # Pods allowed to run at once
+  backoffLimit: 4           # retries before the Job is marked Failed
+  activeDeadlineSeconds: 120
+  ttlSecondsAfterFinished: 600   # clean up the Job 10 min after it finishes
+  template:
+    metadata:
+      labels:
+        app: lab6
+        task: batch
+    spec:
+      restartPolicy: Never   # Jobs must use Never or OnFailure
+      containers:
+        - name: report
+          image: busybox:1.36
+          command: ["sh", "-c"]
+          args:
+            - |
+              echo "Job pod $(hostname) started at $(date)"
+              echo "Generating student report..."
+              for i in 1 2 3 4 5; do echo "  processed record $i"; sleep 1; done
+              echo "Report generated successfully by $(hostname)"

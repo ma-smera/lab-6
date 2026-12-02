@@ -1,0 +1,20 @@
+PS D:\SEM5\Devops\CIA-3\lab-6> helm version --short
+v4.3.2+g8346aaa
+
+PS D:\SEM5\Devops\CIA-3\lab-6> Get-ChildItem -Recurse -File helm/student-app | ForEach-Object { $_.FullName.Replace((Get-Location).Path + '\', '') }
+helm\student-app\Chart.yaml
+helm\student-app\values.yaml
+helm\student-app\templates\configmap.yaml
+helm\student-app\templates\deployment.yaml
+helm\student-app\templates\NOTES.txt
+helm\student-app\templates\secret.yaml
+helm\student-app\templates\service.yaml
+helm\student-app\templates\_helpers.tpl
+
+PS D:\SEM5\Devops\CIA-3\lab-6> helm lint helm/student-app
+==> Linting helm/student-app
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+
+PS D:\SEM5\Devops\CIA-3\lab-6> 

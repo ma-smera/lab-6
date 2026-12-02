@@ -1,0 +1,29 @@
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl get pod config-demo-pod
+NAME              READY   STATUS    RESTARTS   AGE
+config-demo-pod   1/1     Running   0          1s
+
+PS D:\SEM5\Devops\CIA-3\lab-6> kubectl logs config-demo-pod
+===== Environment variables from ConfigMap =====
+APP_NAME=Student Portal
+APP_ENV=development
+LOG_LEVEL=debug
+MAX_USERS=100
+===== Environment variables from Secret =====
+DB_USER=admin
+DB_PASSWORD=Lab6@Pass123
+===== ConfigMap mounted as files (/etc/config) =====
+APP_ENV
+APP_NAME
+LOG_LEVEL
+MAX_USERS
+app.properties
+server.port=8080
+feature.reports=true
+feature.notifications=false
+theme=dark
+===== Secret mounted as files (/etc/secret) =====
+DB_PASSWORD
+DB_USER
+DB_USER file -> admin
+
+PS D:\SEM5\Devops\CIA-3\lab-6> 
